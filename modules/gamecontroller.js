@@ -5,7 +5,7 @@ export const gamecontroller = (function() {
         return {name, token};
     };
 
-    const players = [Player("playerX", "X"), Player("playerO", "O")];
+    const players = [Player("X", "X"), Player("O", "O")];
     let activePlayer = players[0];
     let isGameOver = false;
 
@@ -14,7 +14,6 @@ export const gamecontroller = (function() {
     };
 
     const checkWinner = () => {
-        // currentGameboard
         let board = gameboard.getBoard().flat();
 
         const winningLines = [
@@ -47,18 +46,16 @@ export const gamecontroller = (function() {
         const moveSuccess = gameboard.placeToken(activePlayer.token, row, column);
 
         if (moveSuccess){
-            console.log(`${activePlayer.name} placed ${activePlayer.token} at ${row} ${column}`)
             if (checkWinner()){
-                console.log(`${activePlayer.name} won the game!`)
+                // WIN MESSAGE MISSING
                 return
             };
             if (checkTie()){
-                console.log("It's a Tie!");
                 return
             };
             switchPlayerTurn();
         } else {
-            console.log("Spot already taken, try again.");
+            // Idk yet, maybe make the square blink red for a moment?
         }
     };
 
