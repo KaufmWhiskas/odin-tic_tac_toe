@@ -107,3 +107,21 @@ body {
     height: 64px;
     box-shadow: 0 8px 4px 0 rgb(184, 184, 184);
 }
+
+.header div {
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+@keyframes shake {
+    0% {transform: translateX(0); background-color: white;}
+    25% {transform: translateX(-1px); background-color: #ffcccc;}
+    50% {transform: translateX(1px); background-color: #ffcccc;}
+    75% {transform: translateX(-1px); background-color: #ffcccc;}
+    100% {transform: translateX(0); background-color: white;}
+}
+
+.gametile.invalid {
+    animation: shake 0.3s ease-in-out;
+}

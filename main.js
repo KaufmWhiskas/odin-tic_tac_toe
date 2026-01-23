@@ -5,10 +5,6 @@ const gameStart = function () {
 
 }
 
-// For testing in console
-window.gameboard = gameboard;
-window.gamecontroller = gamecontroller;
-
 const displayController = (function() {
     const boardDiv = document.querySelector(".gameboard");
     const playerTurnDiv = document.querySelector(".current-player");
@@ -20,8 +16,17 @@ const displayController = (function() {
 
         const board = gameboard.getBoard();
         const activePlayer = gamecontroller.getActivePlayer();
+        const winner = gamecontroller.getWinner();
 
-        playerTurnDiv.textContent = `${activePlayer.name}'s turn`
+
+        if (winner){
+            playerTurnDiv.textContent = `${winner.name} Wins!!`
+        } else if (!winner && !board.flat().includes(" ")){
+            playerTurnDiv.textContent = "It's a Tie!"
+        } else {
+            playerTurnDiv.textContent = `${activePlayer.name}'s turn`
+        }   
+        
 
         board.forEach((row, rowIndex) => {
             row.forEach((cell, colIndex) => {
@@ -42,10 +47,21 @@ const displayController = (function() {
     function clickHandlerBoard(ele){
         const selectedRow = ele.target.dataset.row;
         const selectedColumn = ele.target.dataset.column;
+        const targetBtn = ele.target;
 
-        gamecontroller.playRound(selectedRow, selectedColumn);
+        const result = gamecontroller.playRound(selectedRow, selectedColumn);
 
-        updateScreen();
+        if (result === "taken" || result === "game-over"){
+            targetBtn.classList.add("invalid");
+
+            setTimeout(() => {
+                targetBtn.classList.remove("invalid")
+            }, 300);
+        } else {
+            updateScreen();
+        }
+
+        
     } 
 
     const newGameBtn = document.querySelector(".buttons button");

@@ -8,6 +8,7 @@ export const gamecontroller = (function() {
     const players = [Player("X", "X"), Player("O", "O")];
     let activePlayer = players[0];
     let isGameOver = false;
+    let winner = null;
 
     const switchPlayerTurn = () => {
         activePlayer = activePlayer === players[0] ? players[1] : players[0];
@@ -27,6 +28,7 @@ export const gamecontroller = (function() {
 
             if (board[a] !== " " && board[a] === board[b] && board[b] === board[c]){
                 isGameOver = true;
+                winner = activePlayer;
                 return true;
             }
         }
@@ -41,21 +43,21 @@ export const gamecontroller = (function() {
     }
 
     const playRound = (row, column) => {
-        if (isGameOver)return
+        if (isGameOver)return "game-over";
 
         const moveSuccess = gameboard.placeToken(activePlayer.token, row, column);
 
         if (moveSuccess){
             if (checkWinner()){
-                // WIN MESSAGE MISSING
-                return
+                return "win";
             };
             if (checkTie()){
-                return
+                return "tie";
             };
             switchPlayerTurn();
+            return "success"
         } else {
-            // Idk yet, maybe make the square blink red for a moment?
+            return "taken"
         }
     };
 
@@ -63,9 +65,11 @@ export const gamecontroller = (function() {
         gameboard.resetBoard();
         isGameOver = false;
         activePlayer = players[0];
+        winner = null
     }
 
     const getActivePlayer = () => activePlayer;
+    const getWinner = () => winner;
 
-    return { playRound, getActivePlayer, resetGame }
+    return { playRound, getActivePlayer, resetGame, getWinner }
 }())
