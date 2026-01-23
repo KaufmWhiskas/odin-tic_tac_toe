@@ -7,6 +7,7 @@ export const gamecontroller = (function() {
 
     const players = [Player("playerX", "X"), Player("playerO", "O")];
     let activePlayer = players[0];
+    let isGameOver = false;
 
     const switchPlayerTurn = () => {
         activePlayer = activePlayer === players[0] ? players[1] : players[0];
@@ -26,19 +27,23 @@ export const gamecontroller = (function() {
             const [a, b, c] = winningLines[i];
 
             if (board[a] !== " " && board[a] === board[b] && board[b] === board[c]){
+                isGameOver = true;
                 return true;
             }
         }
-        return null
+        return false;
     };
 
     const checkTie = () => {
         if (!gameboard.getBoard().flat().includes(" ")){
+            isGameOver = true;
             return true
         }
     }
 
     const playRound = (row, column) => {
+        if (isGameOver)return
+
         const moveSuccess = gameboard.placeToken(activePlayer.token, row, column);
 
         if (moveSuccess){
@@ -57,7 +62,13 @@ export const gamecontroller = (function() {
         }
     };
 
+    const resetGame = () => {
+        gameboard.resetBoard();
+        isGameOver = false;
+        activePlayer = players[0];
+    }
+
     const getActivePlayer = () => activePlayer;
 
-    return { playRound, getActivePlayer }
+    return { playRound, getActivePlayer, resetGame }
 }())

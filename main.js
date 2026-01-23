@@ -5,6 +5,7 @@ const gameStart = function () {
 
 }
 
+// For testing in console
 window.gameboard = gameboard;
 window.gamecontroller = gamecontroller;
 
