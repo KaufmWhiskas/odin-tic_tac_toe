@@ -8,6 +8,11 @@ const gameStart = function () {
 const displayController = (function() {
     const boardDiv = document.querySelector(".gameboard");
     const playerTurnDiv = document.querySelector(".current-player");
+    const dialog = document.querySelector("#player-dialog")
+    const form = document.querySelector("#player-dialog form")
+    const cancelBtn = document.querySelector("#cancel-btn")
+    const submitBtn = document.querySelector("#submit-btn")
+    const newGameBtn = document.querySelector(".buttons button");
 
     const updateScreen = () => {
         boardDiv.content = " ";
@@ -62,15 +67,35 @@ const displayController = (function() {
         }
 
         
-    } 
+    }
 
-    const newGameBtn = document.querySelector(".buttons button");
+    const showDialog = () => {
+        dialog.showModal();
+    }
 
-    newGameBtn.addEventListener("click", () => {
+    form.addEventListener("submit", (ele) => {
+        ele.preventDefault();
+
+        const p1Name = document.querySelector("#player1").value || "Player X";
+        const p2Name = document.querySelector("#player2").value || "Player O"
+
+        gamecontroller.changePlayerNames(p1Name, p2Name);
+
         gamecontroller.resetGame();
-        displayController.updateScreen();
+        updateScreen();
+
+        dialog.close();
+    });
+
+    cancelBtn.addEventListener("click", () => {
+        dialog.close();
     })
 
+    newGameBtn.addEventListener("click", () => {
+        showDialog();
+    })
+
+    showDialog();
     updateScreen();
 
     return { updateScreen };

@@ -5,13 +5,18 @@ export const gamecontroller = (function() {
         return {name, token};
     };
 
-    const players = [Player("X", "X"), Player("O", "O")];
+    const players = [Player("Player X", "X"), Player("Player O", "O")];
     let activePlayer = players[0];
     let isGameOver = false;
     let winner = null;
 
     const switchPlayerTurn = () => {
         activePlayer = activePlayer === players[0] ? players[1] : players[0];
+    };
+
+    const changePlayerNames = (name1, name2) => {
+        players[0].name = name1;
+        players[1].name = name2;
     };
 
     const checkWinner = () => {
@@ -71,5 +76,5 @@ export const gamecontroller = (function() {
     const getActivePlayer = () => activePlayer;
     const getWinner = () => winner;
 
-    return { playRound, getActivePlayer, resetGame, getWinner }
+    return { playRound, getActivePlayer, resetGame, getWinner, changePlayerNames }
 }())

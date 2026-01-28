@@ -15,6 +15,23 @@
     </div>
     <div class="main">
         <div class="gameboard"></div>
+        <dialog id="player-dialog">
+            <form method="dialog">
+                <h2>Enter Player Names</h2>
+                <div class="input-group">
+                    <label for="player1">Player X Name:</label>
+                    <input type="text" id="player1" name="player1" value="Player X"> 
+                </div>
+                <div class="input-group">
+                    <label for="player2">Player O Name:</label>
+                    <input type="text" name="player2" id="player2" value="Player O">
+                </div>
+                <div class="dialog-buttons">
+                    <button id="cancel-btn" type="button">Cancel</button>
+                    <button id="submit-btn" type="submit">Start Game</button>
+                </div>
+            </form>
+        </dialog>
     </div>
         <div class="buttons">
             <button>New Game</button>
